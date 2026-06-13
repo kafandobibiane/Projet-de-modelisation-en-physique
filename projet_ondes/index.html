@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Projet : Équation des ondes</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="#intro">Introduction</a>
+      <a href="#theory">Théorie</a>
+      <a href="#numerical">Numérique</a>
+      <a href="#results">Résultats</a>
+      <a href="#damped">Onde amortie</a>
+      <a href="#conclusion">Conclusion</a>
+    </nav>
+    <h1>Simulation de l'équation des ondes</h1>
+    <p class="lead">Propagation d'une onde sur une corde fixe - différences finies</p>
+  </header>
+
+  <main class="container">
+    <section id="intro">
+      <h2>Introduction</h2>
+      <p>
+        Les phénomènes ondulatoires sont présents dans de nombreux domaines scientifiques
+        et techniques : propagation du son, vibrations mécaniques, sismologie,
+        télécommunications et électromagnétisme. Ce projet étudie l'équation des ondes
+        dans sa forme la plus simple, celle d'une corde vibrante fixée à ses deux extrémités.
+      </p>
+      <p>
+        L'objectif est de comprendre l'équation mathématique qui gouverne ce phénomène,
+        de vérifier une solution analytique connue, puis de simuler numériquement la
+        propagation de l'onde à l'aide de la méthode des différences finies.
+      </p>
+    </section>
+
+    <section id="theory">
+      <h2>Théorie</h2>
+      <p>\[ \frac{\partial^2 u}{\partial t^2} = c^2 \frac{\partial^2 u}{\partial x^2} \]</p>
+      <p>\[ u(x,t) = A \sin\left(\frac{n\pi x}{L}\right) \cos\left(\frac{n\pi c t}{L}\right) \]</p>
+      <p>
+        Dans cette équation, u(x,t) représente le déplacement vertical de la corde
+        au point x et à l'instant t. Le terme de gauche décrit l'accélération de la
+        corde dans le temps. Le terme de droite décrit la courbure spatiale de la corde.
+        La constante c est la vitesse de propagation de l'onde : plus c est grand,
+        plus l'onde se propage rapidement. Les unités associées sont : u en mètres,
+        x en mètres, t en secondes, et c en mètres par seconde.
+      </p>
+      <h3>Conditions aux limites</h3>
+      <p>
+        La corde est fixée aux deux extrémités, ce qui impose u(0,t) = 0 et u(L,t) = 0
+        pour tout t. Ces conditions signifient que les bouts de la corde ne peuvent pas
+        se déplacer. Elles sont nécessaires pour obtenir une solution physiquement cohérente.
+      </p>
+      <h3>Vérification de la solution analytique</h3>
+      <p>
+        On peut vérifier que la fonction u = A sin(n pi x / L) cos(n pi c t / L) satisfait
+        l'équation des ondes ainsi que les conditions aux limites. En calculant les dérivées
+        partielles secondes en x et en t, on obtient exactement l'égalité requise.
+        Le paramètre A est l'amplitude maximale du déplacement, n est le numéro du mode
+        propre (n=1 correspond au mode fondamental), et la fréquence de vibration est
+        donnée par f = n c / (2L).
+      </p>
+    </section>
+
+    <section id="numerical">
+      <h2>Méthode numérique</h2>
+      <p>\[ u_i^{n+1} = 2u_i^n - u_i^{n-1} + r^2 \left( u_{i+1}^n - 2u_i^n + u_{i-1}^n \right) \]</p>
+      <p>avec \( r = \dfrac{c \Delta t}{\Delta x} \leq 1 \)</p>
+      <p>
+        On discrétise la corde en Nx = 100 points espacés de dx = L / (Nx-1),
+        et on avance dans le temps par pas de dt = 0.8 * dx / c. À chaque instant,
+        le déplacement en chaque point est calculé à partir des deux instants précédents
+        et des points voisins.
+      </p>
+      <p>
+        La condition de stabilité r inférieure ou égale à 1 est indispensable.
+        Si cette condition n'est pas respectée, les erreurs numériques s'amplifient
+        à chaque pas de temps et la solution diverge vers l'infini. En choisissant
+        dt = 0.8 * dx / c, on garantit r = 0.8, ce qui assure la stabilité du calcul.
+      </p>
+    </section>
+
+    <section id="results">
+      <h2>Résultats</h2>
+      <p>
+        Trois simulations ont été réalisées en faisant varier la vitesse de propagation c.
+        Pour chaque cas, on affiche le déplacement de la corde à plusieurs instants successifs.
+        La condition initiale est u(x,0) = sin(pi x), qui correspond au premier mode propre
+        de la corde, avec une vitesse initiale nulle.
+      </p>
+      <p>
+        On observe que lorsque c augmente, la période des oscillations diminue : l'onde
+        fait des allers-retours plus rapidement. L'amplitude reste constante car il n'y
+        a pas d'amortissement dans ce modèle.
+      </p>
+      <div class="figures">
+        <figure>
+          <img src="onde_c1.png" alt="onde c=1">
+          <figcaption>onde_c1.png</figcaption>
+        </figure>
+        <figure>
+          <img src="onde_c2.png" alt="onde c=2">
+          <figcaption>onde_c2.png</figcaption>
+        </figure>
+        <figure>
+          <img src="onde_c5.png" alt="onde c=5">
+          <figcaption>onde_c5.png</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="damped">
+      <h2>Onde amortie</h2>
+      <p>\[ \frac{\partial^2 u}{\partial t^2} + \alpha \frac{\partial u}{\partial t} = c^2 \frac{\partial^2 u}{\partial x^2} \]</p>
+      <p>
+        Le coefficient alpha représente les pertes d'énergie dans le milieu : frottement
+        de l'air, résistance interne du matériau. Plus alpha est grand, plus l'onde perd
+        de l'énergie rapidement et plus les oscillations s'atténuent. Dans la simulation,
+        on utilise alpha = 0.5.
+      </p>
+      <p>
+        Sur la figure ci-dessous, la courbe pleine correspond à l'onde sans amortissement
+        et les courbes en pointillés correspondent à l'onde amortie. On voit clairement
+        que l'amplitude diminue au fil du temps dans le cas amorti.
+      </p>
+      <div class="figures">
+        <figure>
+          <img src="onde_amortie.png" alt="onde amortie">
+          <figcaption>onde_amortie.png</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="conclusion">
+      <h2>Conclusion</h2>
+      <p>
+        Ce projet a permis de parcourir tout le cycle d'une étude scientifique :
+        formulation théorique, vérification analytique, implémentation numérique
+        et analyse des résultats.
+      </p>
+      <p>
+        L'équation des ondes, malgré sa forme simple, permet de modéliser des phénomènes
+        riches. La méthode des différences finies s'est révélée efficace pour simuler
+        la propagation, à condition de respecter la condition de stabilité de Courant.
+        L'ajout du terme d'amortissement permet d'approcher des situations physiques
+        plus réalistes.
+      </p>
+      <p>
+        Des extensions possibles incluent l'étude en deux dimensions spatiales,
+        la prise en compte de conditions aux limites variables, ou l'application
+        à des géométries plus complexes comme les membranes de tambour.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Projet de simulation - Equation des ondes</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.nav a').forEach(function(link){
+      link.addEventListener('click', function(e){
+        e.preventDefault();
+        var target = document.querySelector(this.getAttribute('href'));
+        if(target) target.scrollIntoView({behavior:'smooth'});
+      });
+    });
+  </script>
+</body>
+</html>
