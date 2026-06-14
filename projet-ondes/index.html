@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Projet — Équation des ondes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1 class="site-title">Projet — Équation des ondes</h1>
+      <nav class="nav" id="nav">
+        <a href="#partie-1">Partie I</a>
+        <a href="#partie-2">Partie II</a>
+        <a href="#partie-3">Partie III</a>
+        <a href="#partie-4">Partie IV</a>
+        <a href="#partie-5">Partie V</a>
+        <a href="#partie-6">Partie VI</a>
+        <a href="#partie-7">Partie VII</a>
+        <a href="#bonus">Onde amortie</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="partie-1">
+      <h2>Partie I — Étude théorique</h2>
+      <pre><code>d²u/dt² = c² * d²u/dx²</code></pre>
+      <p>u(x,t) : déplacement vertical de la corde au point x à l'instant t</p>
+      <p>x : position le long de la corde (m)</p>
+      <p>t : temps (s)</p>
+      <p>c : vitesse de propagation (m/s)</p>
+      <p>Trois exemples : vibration d'une corde de guitare, onde sismique, signal acoustique</p>
+    </section>
+    <section id="partie-2">
+      <h2>Partie II — Conditions aux limites</h2>
+      <pre><code>u(0, t) = 0
+u(L, t) = 0</code></pre>
+      <p>La corde est fixée aux deux extrémités.</p>
+    </section>
+    <section id="partie-3">
+      <h2>Partie III — Vérification analytique</h2>
+      <pre><code>u(x, t) = A * sin(nπx/L) * cos(nπct/L)</code></pre>
+      <pre><code>ux  = A * (nπ/L) * cos(nπx/L) * cos(nπct/L)
+uxx = -A * (nπ/L)² * sin(nπx/L) * cos(nπct/L)</code></pre>
+    </section>
+    <section id="partie-4">
+      <h2>Partie IV — Méthode numérique</h2>
+      <pre><code>u[i][n+1] = 2*u[i][n] - u[i][n-1] + r² * (u[i+1][n] - 2*u[i][n] + u[i-1][n])
+r = c * dt / dx</code></pre>
+      <p>Schéma explicite centré. Condition CFL : r ≤ 1.</p>
+    </section>
+    <section id="partie-5">
+      <h2>Partie V — Implémentation et simulation</h2>
+      <div class="card">
+        <h3>Simulation Python — Corde vibrante (c = 1 m/s)</h3>
+        <canvas id="canvas-simulation" width="800" height="300"></canvas>
+        <div class="controls">
+          <button id="start-sim">Lancer</button>
+          <button id="pause-sim">Pause</button>
+          <button id="reset-sim">Réinitialiser</button>
+          <label>c: <input id="slider-c" type="range" min="0.5" max="5" step="0.5" value="1"><span id="c-value">1</span></label>
+        </div>
+        <p id="time-display">t = 0.000 s</p>
+        <h4>Animation de la propagation</h4>
+        <img src="animation_onde.gif" alt="Animation de la propagation de l'onde" class="responsive-img">
+        <p>Le fichier animation_onde.gif est généré par le script animation.py</p>
+      </div>
+    </section>
+    <section id="partie-6">
+      <h2>Partie VI — Expériences numériques</h2>
+      <div class="card">
+        <h3>Simulation interactive — Comparaison des trois cas</h3>
+        <div class="grid-experiences">
+          <div class="exp">
+            <h4>c = 1 m/s</h4>
+            <canvas id="canvas-cas1" width="260" height="160"></canvas>
+          </div>
+          <div class="exp">
+            <h4>c = 2 m/s</h4>
+            <canvas id="canvas-cas2" width="260" height="160"></canvas>
+          </div>
+          <div class="exp">
+            <h4>c = 5 m/s</h4>
+            <canvas id="canvas-cas3" width="260" height="160"></canvas>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="start-all">Lancer les 3 simulations</button>
+          <button id="pause-all">Pause</button>
+        </div>
+        <div id="periods">
+          <p id="period-c1">Période T = 2 s</p>
+          <p id="period-c2">Période T = 1 s</p>
+          <p id="period-c3">Période T = 0.4 s</p>
+        </div>
+        <h4>Tableau comparatif</h4>
+        <table>
+          <thead>
+            <tr><th>Paramètre</th><th>Cas 1 (c=1)</th><th>Cas 2 (c=2)</th><th>Cas 3 (c=5)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Vitesse (m/s)</td><td>1</td><td>2</td><td>5</td></tr>
+            <tr><td>Période (s)</td><td>2</td><td>1</td><td>0.4</td></tr>
+            <tr><td>Énergie</td><td>Faible</td><td>Modérée</td><td>Élevée</td></tr>
+            <tr><td>Comportement</td><td>Lent</td><td>Rapide</td><td>Très rapide</td></tr>
+          </tbody>
+        </table>
+        <img src="experiences_comparaison.png" alt="Comparaison des trois cas" class="responsive-img">
+      </div>
+    </section>
+    <section id="partie-7">
+      <h2>Partie VII — Application réelle (guitare)</h2>
+      <p>La fréquence fondamentale est f = c / (2L)</p>
+      <p>c = sqrt(T / mu)</p>
+    </section>
+    <section id="bonus">
+      <h2>Onde amortie</h2>
+      <pre><code>d²u/dt² + α * du/dt = c² * d²u/dx²</code></pre>
+    </section>
+  </main>
+  <button id="back-to-top">^</button>
+  <script src="main.js"></script>
+</body>
+</html>

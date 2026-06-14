@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400&display=swap');
+:root{
+  --couleur-fond:#F8F9FA;
+  --couleur-fond-carte:#FFFFFF;
+  --couleur-texte:#1A1A2E;
+  --couleur-titre:#0D1B2A;
+  --couleur-accent:#2563EB;
+  --couleur-accent-2:#1E3A5F;
+  --couleur-code:#F1F5F9;
+  --couleur-bordure:#E2E8F0;
+  --couleur-sous-texte:#64748B;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:var(--couleur-texte);background:var(--couleur-fond);line-height:1.75;margin:0;padding:0}
+header{background:var(--couleur-fond-carte);position:sticky;top:0;z-index:10;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.header-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1rem;gap:1rem}
+.site-title{font-family:'Playfair Display',serif;color:var(--couleur-titre);font-size:1.25rem;margin:0;flex:0 0 auto}
+.nav{display:flex;gap:1rem;flex:1 1 auto;justify-content:flex-end;white-space:nowrap;overflow:hidden}
+.nav a{color:var(--couleur-sous-texte);text-decoration:none;padding:0.5rem;border-radius:6px;flex:0 0 auto}
+.nav a:hover{color:var(--couleur-accent);background:rgba(37,99,235,0.06)}
+.nav a.active{color:var(--couleur-accent);text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:2rem}
+section{margin-bottom:5rem}
+.card{background:var(--couleur-fond-carte);border-radius:8px;box-shadow:0 6px 18px rgba(16,24,40,0.04);padding:3rem;border-top:1px solid var(--couleur-bordure)}
+h1,h2,h3{font-family:'Playfair Display',serif;color:var(--couleur-titre)}
+h1{font-size:2.5rem;font-weight:700;margin:0 0 0.5rem}
+h2{font-size:1.75rem;font-weight:600}
+h3{font-size:1.25rem;font-weight:600}
+.pre{background:var(--couleur-code)}
+pre{background:var(--couleur-code);padding:1.25rem 1.5rem;border-radius:6px;overflow:auto;font-family:'JetBrains Mono',monospace;font-size:0.9rem;position:relative}
+.copy-btn{position:absolute;right:12px;top:12px;background:var(--couleur-accent);color:#fff;border:none;padding:0.4rem 0.9rem;border-radius:6px;cursor:pointer;font-size:0.8rem;box-shadow:none}
+.controls{display:flex;gap:0.5rem;align-items:center;margin-top:1rem}
+button{background:var(--couleur-accent);color:#fff;border:none;padding:0.5rem 0.75rem;border-radius:6px;cursor:pointer}
+button.secondary{background:#64748B}
+.canvas{background:#fff}
+canvas{background:#fff;border-radius:6px;display:block;width:100%;height:auto;box-shadow:0 4px 12px rgba(16,24,40,0.04);border:1px solid #E2E8F0}
+.grid-experiences{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.responsive-img{width:100%;border-radius:6px;box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+table{width:100%;border-collapse:collapse;margin-top:1rem}
+thead th{background:var(--couleur-titre);color:#fff;font-weight:500;padding:0.75rem 1rem}
+tbody td{padding:0.75rem 1rem;border:1px solid var(--couleur-bordure)}
+
+#back-to-top{position:fixed;right:2rem;bottom:2rem;width:44px;height:44px;border-radius:6px;background:var(--couleur-accent);color:#fff;border:none;display:none}
+@media(max-width:800px){.grid-experiences{grid-template-columns:1fr}.nav{overflow:auto}}
+
+/* On very small screens, allow header to stack */
+@media(max-width:520px){
+  .header-inner{flex-direction:column;align-items:flex-start}
+  .nav{width:100%;justify-content:flex-start;overflow:auto}
+}
+
+/* Slider styling */
+input[type="range"]{appearance:none;width:180px;height:4px;background:var(--couleur-bordure);border-radius:4px;outline:none}
+input[type="range"]::-webkit-slider-runnable-track{height:4px;background:var(--couleur-accent);border-radius:4px}
+input[type="range"]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:#fff;border:2px solid var(--couleur-accent);border-radius:50%;margin-top:-5px}
+input[type="range"]::-moz-range-track{height:4px;background:var(--couleur-accent);border-radius:4px}
+input[type="range"]::-moz-range-thumb{width:14px;height:14px;background:#fff;border:2px solid var(--couleur-accent);border-radius:50%}
+
+/* Paragraph spacing */
+p{margin-bottom:1rem}

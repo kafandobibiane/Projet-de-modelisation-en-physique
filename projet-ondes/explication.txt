@@ -1,0 +1,59 @@
+Projet : Équation des ondes
+
+
+
+1) Contexte et objectif
+Ce projet étudie la propagation d'ondes transversales sur une corde tendue modélisée par l'équation des ondes à une dimension :
+
+	d²u/dt² = c² * d²u/dx²
+
+L'objectif est : expliquer la théorie, vérifier analytiquement des solutions propres, mettre en œuvre une méthode numérique (différences finies), produire une simulation interactive web, générer des graphiques et une animation, et comparer des cas physiques (variations de c).
+
+2) Théorie et conditions aux limites
+- u(x,t) : déplacement vertical de la corde
+- Conditions aux limites considérées : u(0,t)=0 et u(L,t)=0 (corde fixée aux deux extrémités)
+- Solutions propres (modes) :
+	u(x,t) = A sin(nπx/L) cos(nπ c t / L)
+	Les paramètres A (amplitude) et n (mode) déterminent la forme et la fréquence.
+
+3) Vérification analytique
+Les dérivées spatiales et temporelles de la solution propre sont calculées analytiquement et insérées dans l'équation pour vérifier l'identité utt = c² uxx ; la fréquence fondamentale et les harmoniques en résultent.
+
+4) Méthode numérique
+Schéma utilisé : différences finies explicites (schéma centré) :
+
+	u[i,n+1] = 2 u[i,n] - u[i,n-1] + r² (u[i+1,n] - 2 u[i,n] + u[i-1,n])
+	avec r = c * dt / dx
+
+Stabilité : condition CFL r ≤ 1. Paramètres recommandés (dans les scripts) : L=1, c=1, Nx=100, Nt=500, dt ajusté pour r≈0.8.
+
+5) Organisation du code et contenus générés
+- `projet-ondes/` contient : `index.html`, `style.css`, `main.js` (interface web + canvas), `simulation.py` (figures), `animation.py` (GIF + PNG), `experiences.py` (comparaison), `explication.txt` (ce fichier).
+- `simulation.py` : simule numériquement la corde et sauvegarde `simulation_c1.png` (dpi≥150).
+- `animation.py` : crée `animation_onde.gif` et `animation_onde_last.png` (PNG du dernier instant, dpi≥150).
+- `experiences.py` : génère `experiences_comparaison.png` comparant trois valeurs de c.
+
+6) Exécution et dépendances
+Pré-requis Python : `numpy`, `matplotlib`, `pillow`. Install :
+
+	pip install numpy matplotlib pillow
+
+Exécution (depuis la racine du projet) :
+
+	python -m http.server 8000 --directory "projet-ondes"   # servir la page web
+	python projet-ondes/simulation.py                        # génère simulation_c1.png
+	python projet-ondes/animation.py                         # génère animation_onde.gif et animation_onde_last.png
+	python projet-ondes/experiences.py                       # génère experiences_comparaison.png
+
+7) Interface web
+`index.html` présente les sections théoriques et les canvas interactifs. `main.js` gère : la navigation active, le bouton retour en haut, la simulation analytique affichée sur canvas (HiDPI aware), les trois simulations comparatives simultanées, et les boutons Copier pour les blocs de code.
+
+8) Esthétique et format
+Les graphiques sont exportés avec fond blanc, spines supérieures et droite masquées, titres en serif (taille 13, gras), légendes sans cadre (fontsize 9) et au moins 150 dpi. Les éléments CSS ont été stylés pour un rendu professionnel, responsive et sobre.
+
+9) Extensions possibles
+- Ajouter amortissement visqueux (terme α du/dt) et comparer.
+- Permettre import/export des conditions initiales.
+- Enregistrer vidéos MP4 via `matplotlib.animation` et `ffmpeg`.
+
+Si vous souhaitez que je complète ou reformule une section particulière (détails numériques, preuve analytique pas-à-pas, ou instructions d'installation plus détaillées), dites quelle partie modifier.
