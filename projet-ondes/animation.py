@@ -49,7 +49,7 @@ def update(frame):
 
 ani = animation.FuncAnimation(fig, update, frames=range(0, Nt, 2), interval=20, blit=True)
 ani.save('animation_onde.gif', writer='pillow', fps=30)
-# also save a representative PNG (last frame)
+
 line.set_ydata(u[-1])
 time_text.set_text(f't = {(Nt-1)*dt:.3f} s')
 fig.savefig('animation_onde_last.png', dpi=150, bbox_inches='tight', facecolor='white')
